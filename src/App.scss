@@ -1,0 +1,12 @@
+@use './styles/variables' as *;
+@use './styles/responsive' as *;
+
+.split {
+  display: grid;
+  gap: $space-7;
+  padding-block: $space-7;
+
+  @include respond(lg) {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}

@@ -1,0 +1,63 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-5;
+
+  @include respond(md) {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.headDesc {
+  max-width: 320px;
+}
+
+.grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: 1fr;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  overflow: hidden;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+}
+
+.thumb {
+  aspect-ratio: 4 / 3;
+  background: $color-bg-soft;
+}
+
+.body {
+  padding: $space-4;
+  text-align: center;
+
+  h3 {
+    margin-bottom: $space-2;
+  }
+
+  p {
+    font-size: $fs-sm;
+  }
+}

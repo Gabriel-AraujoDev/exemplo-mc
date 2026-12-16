@@ -1,0 +1,64 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: $header-height;
+  display: flex;
+  align-items: center;
+  background: rgba($color-bg, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $color-border;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $fw-bold;
+  font-size: $fs-sm;
+  letter-spacing: 0.02em;
+
+  @include respond(md) {
+    font-size: $fs-base;
+  }
+}
+
+.logoIcon {
+  width: 42px;
+  height: 42px;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: $space-5;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+
+  @include respond(lg) {
+    display: flex;
+  }
+
+  a {
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-text;
+    }
+  }
+
+  .active {
+    color: $color-primary;
+    font-weight: $fw-medium;
+  }
+}

@@ -1,0 +1,55 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: 1fr;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &.highlight {
+    border-color: $color-accent;
+  }
+
+  h3 {
+    font-size: $fs-md;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex: 1;
+  }
+
+  li {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    padding-left: $space-4;
+    position: relative;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: $color-primary;
+    }
+  }
+}
+
+.price {
+  font-size: $fs-lg;
+}

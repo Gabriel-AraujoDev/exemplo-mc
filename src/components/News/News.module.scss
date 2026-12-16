@@ -1,0 +1,58 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.post {
+  display: flex;
+  gap: $space-4;
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-3;
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 96px;
+  border-radius: $radius-sm;
+  background: $color-bg-soft;
+
+  @include respond(md) {
+    width: 120px;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.tag {
+  align-self: flex-start;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  padding: 2px $space-2;
+  border-radius: $radius-sm;
+  margin-bottom: $space-1;
+
+  &.update {
+    background: rgba($color-badge-update, 0.2);
+    color: $color-badge-update;
+  }
+
+  &.event {
+    background: rgba($color-badge-event, 0.2);
+    color: $color-badge-event;
+  }
+}
+
+.date {
+  font-size: $fs-xs;
+  color: $color-text-muted;
+}

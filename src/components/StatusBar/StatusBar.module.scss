@@ -1,0 +1,58 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.wrapper {
+  position: relative;
+  z-index: 2;
+  margin-top: -$space-6;
+}
+
+.grid {
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  display: grid;
+  gap: $space-5;
+  grid-template-columns: 1fr;
+
+  @include respond(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+
+  strong {
+    display: block;
+    font-size: $fs-sm;
+  }
+
+  p {
+    font-size: $fs-xs;
+    margin: 0;
+  }
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: $color-bg-soft;
+  font-size: $fs-sm;
+
+  &.online {
+    color: $color-primary;
+  }
+}

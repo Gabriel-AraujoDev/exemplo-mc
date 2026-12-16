@@ -1,0 +1,68 @@
+// =========================================
+// VARIÁVEIS GLOBAIS
+// =========================================
+
+// Cores base
+$color-bg: #0e0f11;
+$color-bg-soft: #16181b;
+$color-bg-elevated: #1c1f23;
+$color-border: #2a2d31;
+
+$color-text: #f2f2f2;
+$color-text-muted: #9a9ea3;
+
+$color-primary: #5fd84d;
+$color-primary-hover: #52c242;
+
+$color-accent: #7c6cf0;
+
+// Cores de status (badges de notícias, etc.)
+$color-badge-update: #3ba15c;
+$color-badge-event: #8a5cf0;
+
+// Tipografia
+$font-base: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+$font-display: 'Inter', system-ui, sans-serif;
+
+$fs-xs: 0.75rem;
+$fs-sm: 0.875rem;
+$fs-base: 1rem;
+$fs-md: 1.125rem;
+$fs-lg: 1.5rem;
+$fs-xl: 2rem;
+$fs-xxl: 2.75rem;
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+$fw-black: 800;
+
+// Espaçamentos
+$space-1: 0.25rem;
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+$space-5: 1.5rem;
+$space-6: 2rem;
+$space-7: 3rem;
+$space-8: 4rem;
+
+// Bordas / raios
+$radius-sm: 6px;
+$radius-md: 10px;
+$radius-lg: 16px;
+
+// Layout
+$max-width: 1200px;
+$header-height: 72px;
+
+// Transições
+$transition-fast: 0.15s ease;
+$transition-base: 0.25s ease;
+
+// Breakpoints (usados pelo mixin em _responsive.scss)
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;

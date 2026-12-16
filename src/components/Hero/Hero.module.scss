@@ -1,0 +1,55 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.hero {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+
+  @include respond(md) {
+    min-height: 520px;
+  }
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #23262b, #121316);
+  // TODO: background-image: url('/caminho-da-imagem.jpg'); background-size: cover; background-position: center;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba($color-bg, 0.9) 0%, rgba($color-bg, 0.35) 60%, rgba($color-bg, 0.1) 100%);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  padding-block: $space-7;
+  max-width: 560px;
+}
+
+.title {
+  margin-top: $space-3;
+  color: $color-text;
+
+  span {
+    color: $color-primary;
+  }
+}
+
+.subtitle {
+  margin-top: $space-4;
+  max-width: 420px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  margin-top: $space-6;
+}

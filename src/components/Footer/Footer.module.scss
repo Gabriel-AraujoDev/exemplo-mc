@@ -1,0 +1,81 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.footer {
+  border-top: 1px solid $color-border;
+  margin-top: $space-7;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding-block: $space-6;
+
+  @include respond(md) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.brand {
+  p {
+    font-size: $fs-xs;
+    margin-top: $space-1;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: $fw-bold;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: $radius-sm;
+  background: $color-primary;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-4;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+
+  a:hover {
+    color: $color-text;
+  }
+}
+
+.socials {
+  display: flex;
+  gap: $space-3;
+}
+
+.socialIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+}
+
+.bottom {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding-block: $space-4;
+  border-top: 1px solid $color-border;
+  font-size: $fs-xs;
+  color: $color-text-muted;
+
+  @include respond(md) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
