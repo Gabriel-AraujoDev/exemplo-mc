@@ -50,9 +50,15 @@
   justify-content: center;
   border-radius: 50%;
   background: $color-bg-soft;
-  font-size: $fs-sm;
+  overflow: hidden;
 
-  &.online {
-    color: $color-primary;
+  img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  &.online img {
+    filter: invert(70%) sepia(50%) saturate(500%) hue-rotate(60deg);
   }
 }

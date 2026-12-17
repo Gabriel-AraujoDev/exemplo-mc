@@ -1,5 +1,6 @@
 @use '../../styles/variables' as *;
 @use '../../styles/responsive' as *;
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 .hero {
   position: relative;
@@ -16,14 +17,39 @@
 .bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #23262b, #121316);
-  // TODO: background-image: url('/caminho-da-imagem.jpg'); background-size: cover; background-position: center;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 40%,
+      rgba($color-bg, 0.05) 55%,
+      rgba($color-bg, 0.2) 70%,
+      rgba($color-bg, 0.55) 85%,
+      $color-bg 100%
+    ),
+    url('/images/hero-background.png');
+
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba($color-bg, 0.9) 0%, rgba($color-bg, 0.35) 60%, rgba($color-bg, 0.1) 100%);
+
+  background: linear-gradient(
+    90deg,
+    rgba($color-bg, 0.75) 0%,
+    rgba($color-bg, 0.45) 35%,
+    rgba($color-bg, 0.18) 70%,
+    rgba($color-bg, 0.05) 100%
+  );
+}
+
+.logo {
+  width: 400px;
+  height: auto;
 }
 
 .content {
@@ -31,15 +57,6 @@
   z-index: 1;
   padding-block: $space-7;
   max-width: 560px;
-}
-
-.title {
-  margin-top: $space-3;
-  color: $color-text;
-
-  span {
-    color: $color-primary;
-  }
 }
 
 .subtitle {

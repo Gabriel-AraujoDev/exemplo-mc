@@ -15,7 +15,7 @@ function Header() {
       <div className={`container ${styles.inner}`}>
         <a href="#inicio" className={styles.logo}>
           <img src="/icons/minecraft-logo.svg" alt="Logo" className={styles.logoIcon} />
-          <span>Rede MC</span>
+          <img src="/images/text-logo.png" alt="Rede MC" className={styles.logoTextIcon} />
         </a>
 
         <nav className={styles.nav}>
@@ -31,7 +31,7 @@ function Header() {
         </nav>
 
         <a href='https://discord.com' className="btn btn--outline">
-          <img src="/icons/Discord-Symbol-Blurple.svg" alt="Discord" className={styles.discordIcon} />
+          <img src="/icons/Discord-Logo-White.svg" alt="Discord" className={styles.discordIcon} />
         </a>
       </div>
     </header>

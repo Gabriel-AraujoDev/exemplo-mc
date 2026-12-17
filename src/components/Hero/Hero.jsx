@@ -9,9 +9,11 @@ function Hero() {
 
       <div className={`container ${styles.content}`}>
         <p className="eyebrow">Bem-vindo ao</p>
-        <h1 className={styles.title}>
-          EXEMPLO <span>MC</span>
+
+        <h1>
+          <img src="/images/logo.png" alt="Logo da Rede MC" className={styles.logo}/>
         </h1>
+
         <p className={styles.subtitle}>
           Uma nova experiência de Minecraft com uma comunidade incrível!
         </p>

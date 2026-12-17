@@ -2,23 +2,23 @@ import styles from './StatusBar.module.scss'
 
 const items = [
   {
-    icon: '●',
+    icon: '/images/status_on_verde_solido.png',
     title: 'Servidor Online',
     desc: 'Venha jogar agora!',
     tone: 'online',
   },
   {
-    icon: '👥',
+    icon: '/images/White Group People Icon.png',
     title: '245',
     desc: 'Jogadores Online',
   },
   {
-    icon: '📦',
+    icon: '/images/374d37146f8e631a2adb03fd6818b497.png',
     title: '1.20.4+',
     desc: 'Versão',
   },
   {
-    icon: '🎮',
+    icon: '/icons/Discord-Symbol-Blurple.svg',
     title: 'Entre no nosso Discord',
     desc: 'Fique por dentro de tudo!',
   },
@@ -33,7 +33,7 @@ function StatusBar() {
             <span
               className={`${styles.icon} ${item.tone === 'online' ? styles.online : ''}`}
             >
-              {item.icon}
+              <img src={item.icon} alt="" />
             </span>
             <div>
               <strong>{item.title}</strong>

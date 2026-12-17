@@ -1,6 +1,7 @@
 @use 'reset';
 @use 'variables' as *;
 @use 'typography';
+@use "sass:color";
 
 body {
   background: $color-bg;
@@ -26,11 +27,20 @@ body {
   white-space: nowrap;
 
   &--primary {
-    background: $color-primary;
-    color: #0e2008;
+    background: linear-gradient(
+      to bottom,
+      $color-primary 0%,
+      #33681F 100%
+    );
+
+    transition: background 0.3s ease;
 
     &:hover {
-      background: $color-primary-hover;
+      background: linear-gradient(
+        to bottom,
+        $color-primary-hover 0%,
+        #4D8535 100%
+      );
     }
   }
 
