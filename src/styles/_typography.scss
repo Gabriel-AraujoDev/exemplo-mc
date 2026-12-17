@@ -4,6 +4,7 @@
 
 @use 'variables' as *;
 @use 'responsive' as *;
+@use 'minecraft';
 
 body {
   font-family: $font-base;
@@ -60,9 +61,6 @@ p {
 
   &::before {
     content: '';
-    width: 4px;
-    height: 14px;
-    background: $color-primary;
-    border-radius: 2px;
+    @include minecraft.voxel-cube(9px, $color-primary);
   }
 }

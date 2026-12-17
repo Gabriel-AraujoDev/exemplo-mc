@@ -1,0 +1,16 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.home-divider {
+  padding-block: $space-6;
+}
+
+.split {
+  display: grid;
+  gap: $space-7;
+  padding-block: $space-7;
+
+  @include respond(lg) {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}

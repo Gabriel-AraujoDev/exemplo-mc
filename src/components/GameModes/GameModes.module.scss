@@ -15,7 +15,7 @@
 }
 
 .headDesc {
-  max-width: 320px;
+  max-width: 500px;
 }
 
 .grid {
@@ -47,6 +47,13 @@
 .thumb {
   aspect-ratio: 4 / 3;
   background: $color-bg-soft;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .body {

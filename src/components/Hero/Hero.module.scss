@@ -27,7 +27,7 @@
       rgba($color-bg, 0.55) 85%,
       $color-bg 100%
     ),
-    url('/images/hero-background.png');
+    url('/images/hero/background.png');
 
   background-size: cover;
   background-position: center top;
@@ -55,8 +55,12 @@
 .content {
   position: relative;
   z-index: 1;
-  padding-block: $space-7;
+  padding-block: $space-2;
   max-width: 560px;
+}
+
+.greetings {
+  margin-bottom: $space-6;
 }
 
 .subtitle {

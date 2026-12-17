@@ -1,26 +1,24 @@
+import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header/Header.jsx'
-import Hero from './components/Hero/Hero.jsx'
-import StatusBar from './components/StatusBar/StatusBar.jsx'
-import GameModes from './components/GameModes/GameModes.jsx'
-import Shop from './components/Shop/Shop.jsx'
-import News from './components/News/News.jsx'
 import Footer from './components/Footer/Footer.jsx'
-import './App.scss'
+import Home from './pages/Home/Home.jsx'
+import Store from './pages/Store/Store.jsx'
+import Rules from './pages/Rules/Rules.jsx'
+import Team from './pages/Team/Team.jsx'
+import FAQ from './pages/FAQ/FAQ.jsx'
 
 function App() {
   return (
     <>
       <Header />
       <main>
-        <Hero />
-        <StatusBar />
-        <GameModes />
-        <div className="container">
-          <div className="split">
-            <Shop />
-            <News />
-          </div>
-        </div>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/loja" element={<Store />} />
+          <Route path="/regras" element={<Rules />} />
+          <Route path="/equipe" element={<Team />} />
+          <Route path="/faq" element={<FAQ />} />
+        </Routes>
       </main>
       <Footer />
     </>

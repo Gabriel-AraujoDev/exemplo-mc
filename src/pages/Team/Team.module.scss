@@ -1,0 +1,89 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: 1fr;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond(lg) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-2;
+  transition: border-color $transition-base;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  h3 {
+    font-size: $fs-md;
+  }
+
+  p {
+    font-size: $fs-sm;
+  }
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: $color-bg-soft;
+  margin-bottom: $space-2;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.role {
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  padding: 2px $space-3;
+  border-radius: $radius-sm;
+  margin-bottom: $space-1;
+}
+
+.roleOwner {
+  background: rgba($color-primary, 0.2);
+  color: $color-primary;
+}
+
+.roleAdmin {
+  background: rgba($color-accent, 0.2);
+  color: $color-accent;
+}
+
+.roleMod {
+  background: rgba($color-badge-update, 0.2);
+  color: $color-badge-update;
+}
+
+.roleBuilder {
+  background: rgba(#e0a94e, 0.2);
+  color: #e0a94e;
+}
+
+.roleHelper {
+  background: rgba($color-text-muted, 0.15);
+  color: $color-text-muted;
+}

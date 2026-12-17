@@ -1,0 +1,53 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 760px;
+}
+
+.item {
+  border-bottom: 1px solid $color-border;
+}
+
+.question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-4 0;
+  text-align: left;
+  font-weight: $fw-medium;
+  color: $color-text;
+  font-size: $fs-sm;
+
+  @include respond(md) {
+    font-size: $fs-base;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-primary;
+  font-size: $fs-lg;
+  transition: transform $transition-base;
+}
+
+.iconOpen {
+  transform: rotate(45deg);
+}
+
+.answer {
+  padding: 0 32px $space-4 0;
+  font-size: $fs-sm;
+  color: $color-text-muted;
+  line-height: 1.7;
+}

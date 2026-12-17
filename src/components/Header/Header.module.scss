@@ -1,5 +1,6 @@
 @use '../../styles/variables' as *;
 @use '../../styles/responsive' as *;
+@use '../../styles/global.scss' as *;
 
 .header {
   position: sticky;
@@ -45,6 +46,19 @@
   height: 15px;
 }
 
+.discordHeaderButton {
+  .discordIcon {
+    transition: opacity $transition-base;
+  }
+
+  &:hover {
+    .discordIcon {
+      opacity: 0.6;
+    }
+  }
+}
+
+
 .nav {
   display: none;
   align-items: center;
@@ -57,6 +71,7 @@
   }
 
   a {
+    position: relative;
     transition: color $transition-fast;
 
     &:hover {
@@ -67,5 +82,16 @@
   .active {
     color: $color-primary;
     font-weight: $fw-medium;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 2px;
+      border-radius: 2px;
+      background: $color-primary;
+    }
   }
 }

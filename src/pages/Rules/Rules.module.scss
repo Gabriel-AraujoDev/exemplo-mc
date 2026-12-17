@@ -1,0 +1,61 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.card {
+  padding: $space-4 0;
+  border-bottom: 1px solid $color-border;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-4;
+    color: $color-text;
+    font-size: $fs-lg;
+    font-weight: $fw-semibold;
+  }
+
+  ol {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    counter-reset: rule;
+  }
+
+  li {
+    position: relative;
+    counter-increment: rule;
+    padding-left: 32px;
+    font-size: $fs-sm;
+    line-height: 1.6;
+    color: $color-text-muted;
+
+    &::before {
+      content: counter(rule);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: $color-bg-soft;
+      border: 1px solid $color-border;
+      border-radius: $radius-sm;
+      color: $color-primary;
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+    }
+  }
+}

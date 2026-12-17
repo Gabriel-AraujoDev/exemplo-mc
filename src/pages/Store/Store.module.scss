@@ -1,0 +1,159 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+@use '../../styles/minecraft';
+
+.sectionHead {
+  margin-bottom: $space-5;
+
+  h2 {
+    margin-bottom: $space-1;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: 1fr;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.card {
+  position: relative;
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  &.highlight {
+    border-color: $color-accent;
+  }
+
+  h3 {
+    font-size: $fs-md;
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    flex: 1;
+  }
+
+  li {
+    font-size: $fs-sm;
+    color: $color-text-muted;
+    padding-left: $space-4;
+    position: relative;
+
+    &::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: $color-primary;
+    }
+  }
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+
+  &.crown {
+    -webkit-mask-image: url('/icons/shop/crown.svg');
+    mask-image: url('/icons/shop/crown.svg');
+
+    &.verde {
+      background-color: $color-tier-verde;
+    }
+
+    &.lendario {
+      background-color: $color-tier-lendario;
+    }
+
+    &.mitico {
+      background-color: $color-tier-mitico;
+    }
+  }
+
+  &.toolbox {
+    -webkit-mask-image: url('/icons/shop/toolbox.svg');
+    mask-image: url('/icons/shop/toolbox.svg');
+    background-color: $color-icon-kits;
+  }
+
+  &.diamond {
+    width: 17px;
+    height: 24px;
+    -webkit-mask-image: url('/icons/shop/diamond.svg');
+    mask-image: url('/icons/shop/diamond.svg');
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    background-color: $color-icon-gemas;
+  }
+}
+
+.currencyGrid {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: 1fr;
+
+  @include respond(sm) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.currencyCard {
+  background: $color-bg-elevated;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+
+  &.highlight {
+    border-color: $color-accent;
+  }
+
+  .nameRow {
+    justify-content: center;
+  }
+}
+
+.card {
+  &.verde {
+    border-color: $color-tier-verde;
+  }
+
+  &.lendario {
+    border-color: $color-tier-lendario;
+  }
+
+  &.mitico {
+    border-color: $color-tier-mitico;
+  }
+}
+
+.price {
+  font-size: $fs-lg;
+}

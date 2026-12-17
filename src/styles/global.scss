@@ -1,10 +1,29 @@
+
 @use 'reset';
 @use 'variables' as *;
 @use 'typography';
+@use 'minecraft';
 @use "sass:color";
 
 body {
-  background: $color-bg;
+  background-color: $color-bg;
+  background-image:
+    radial-gradient(circle, rgba($color-primary, 0.12), transparent 60%),
+    radial-gradient(circle, rgba($color-accent, 0.1), transparent 55%),
+    linear-gradient(to bottom, $color-bg-soft, $color-bg);
+  background-repeat: repeat, repeat, no-repeat;
+  background-size: 900px 900px, 900px 900px, 100% 100%;
+  animation: bg-drift 36s linear infinite;
+}
+
+@keyframes bg-drift {
+  0% {
+    background-position: 0px 0px, 900px 900px, 0 0;
+  }
+
+  100% {
+    background-position: 900px 900px, 0px 0px, 0 0;
+  }
 }
 
 .container {
@@ -23,17 +42,16 @@ body {
   border-radius: $radius-sm;
   font-weight: $fw-semibold;
   font-size: $fs-sm;
-  transition: background $transition-fast, opacity $transition-fast;
   white-space: nowrap;
 
   &--primary {
     background: linear-gradient(
       to bottom,
       $color-primary 0%,
-      #33681F 100%
+      #3f772b 100%
     );
-
-    transition: background 0.3s ease;
+    color: #fff;
+    transition: background $transition-ultra-fast, transform $transition-ultra-fast;
 
     &:hover {
       background: linear-gradient(
@@ -41,16 +59,41 @@ body {
         $color-primary-hover 0%,
         #4D8535 100%
       );
+      transform: scale(1.01);
+    }
+
+    &:active {
+      background: #33681F;
+      transform: scale(1);
     }
   }
 
   &--outline {
-    background: $color-bg-elevated;
-    border: 1px solid $color-border;
+    background: rgba($color-bg-elevated, 0.7);
+    color: $color-text;
+    transition: background $transition-ultra-fast, transform $transition-ultra-fast;
+
+    &:hover {
+      background: lighten($color-bg-elevated, 5%);
+      transform: scale(1.01);
+    }
+
+    &:active {
+      background: $color-bg-elevated;
+      transform: scale(1);
+    }
+  }
+
+    &--outline--transparent {
+    background: transparent;
     color: $color-text;
 
     &:hover {
-      background: lighten(#1c1f23, 4%);
+      background: transparent;
+    }
+
+    &:active {
+      background: transparent;
     }
   }
 

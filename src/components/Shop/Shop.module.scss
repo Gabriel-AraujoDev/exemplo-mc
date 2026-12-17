@@ -1,5 +1,6 @@
 @use '../../styles/variables' as *;
 @use '../../styles/responsive' as *;
+@use '../../styles/minecraft';
 
 .grid {
   display: grid;
@@ -12,6 +13,7 @@
 }
 
 .card {
+  position: relative;
   background: $color-bg-elevated;
   border: 1px solid $color-border;
   border-radius: $radius-md;
@@ -26,6 +28,38 @@
 
   h3 {
     font-size: $fs-md;
+  }
+
+  .nameRow {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    -webkit-mask-image: url('/icons/shop/crown.svg');
+    mask-image: url('/icons/shop/crown.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    &.verde {
+      background-color: $color-tier-verde;
+    }
+
+    &.lendario {
+      background-color: $color-tier-lendario;
+    }
+
+    &.mitico {
+      background-color: $color-tier-mitico;
+    }
   }
 
   ul {
@@ -47,6 +81,20 @@
       left: 0;
       color: $color-primary;
     }
+  }
+}
+
+.card {
+  &.verde {
+    border-color: $color-tier-verde;
+  }
+
+  &.lendario {
+    border-color: $color-tier-lendario;
+  }
+
+  &.mitico {
+    border-color: $color-tier-mitico;
   }
 }
 

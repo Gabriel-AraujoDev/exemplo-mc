@@ -1,0 +1,19 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+.pageHeader {
+  padding-block: $space-7 $space-6;
+
+  h1 {
+    margin-top: $space-3;
+  }
+
+  :global(.pixel-divider) {
+    margin-top: $space-6;
+  }
+}
+
+.description {
+  margin-top: $space-3;
+  max-width: 560px;
+}

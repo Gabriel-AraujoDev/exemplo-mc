@@ -1,0 +1,147 @@
+@use '../../styles/variables' as *;
+@use '../../styles/responsive' as *;
+
+// Post em destaque: assimétrico, imagem grande à esquerda, mais respiro
+.featured {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, $color-bg-elevated, $color-bg-soft);
+  border: 1px solid $color-border;
+  border-left: 3px solid $color-accent;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $space-7;
+
+  @include respond(md) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+.featuredThumb {
+  flex-shrink: 0;
+  height: 160px;
+  background: radial-gradient(circle at 30% 30%, rgba($color-accent, 0.18), transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include respond(md) {
+    width: 280px;
+    height: auto;
+  }
+
+  img {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+  }
+}
+
+.featuredBody {
+  padding: $space-6 $space-6 $space-5;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  h2 {
+    font-size: $fs-xl;
+  }
+
+  p {
+    color: $color-text-muted;
+    max-width: 48ch;
+  }
+}
+
+// Demais posts: linhas horizontais, alternando o lado da imagem
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.row {
+  display: flex;
+  gap: $space-5;
+  align-items: center;
+  padding-bottom: $space-5;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &.rowReverse {
+    @include respond(sm) {
+      flex-direction: row-reverse;
+    }
+  }
+}
+
+.rowThumb {
+  flex-shrink: 0;
+  width: 88px;
+  height: 88px;
+  border-radius: $radius-md;
+  background: $color-bg-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  @include respond(sm) {
+    width: 140px;
+    height: 110px;
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+
+  h3 {
+    font-size: $fs-md;
+  }
+
+  p {
+    color: $color-text-muted;
+  }
+}
+
+.tag {
+  align-self: flex-start;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  padding: 2px $space-2;
+  border-radius: $radius-sm;
+  margin-bottom: $space-1;
+
+  &.update {
+    background: rgba($color-badge-update, 0.2);
+    color: $color-badge-update;
+  }
+
+  &.event {
+    background: rgba($color-badge-event, 0.2);
+    color: $color-badge-event;
+  }
+
+  &.maintenance {
+    background: rgba($color-text-muted, 0.15);
+    color: $color-text-muted;
+  }
+}
+
+.date {
+  font-size: $fs-xs;
+  color: $color-text-muted;
+  margin-top: $space-2;
+}

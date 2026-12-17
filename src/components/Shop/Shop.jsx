@@ -1,43 +1,31 @@
+import { Link } from 'react-router-dom'
+import { vipPlans } from '../../data/plans.js'
 import styles from './Shop.module.scss'
-
-const plans = [
-  {
-    name: 'VIP Rank',
-    price: 'R$ 14,90',
-    perks: ['Acesso a comandos exclusivos', 'Prefixo colorido', 'Entre outras vantagens...'],
-  },
-  {
-    name: 'VIP Supremo',
-    price: 'R$ 29,90',
-    perks: ['Todas as vantagens +', 'Kits exclusivos', 'e muito mais!'],
-    highlight: true,
-  },
-  {
-    name: 'VIP Lendário',
-    price: 'R$ 49,90',
-    perks: ['Tudo do VIP Supremo +', 'Acesso a áreas especiais', 'e benefícios únicos!'],
-  },
-]
 
 function Shop() {
   return (
-    <section id="loja">
+    <section>
       <div className="section-head">
         <div>
           <p className="eyebrow">Loja</p>
           <h2>Adquira vantagens incríveis!</h2>
           <p>Melhore sua experiência no servidor com nossos VIPs.</p>
         </div>
-        <button className="btn btn--outline">Ver todos os planos</button>
+        <Link to="/loja" className="btn btn--outline">
+          Ver todos os planos
+        </Link>
       </div>
 
       <div className={styles.grid}>
-        {plans.map((plan) => (
+        {vipPlans.map((plan) => (
           <article
             key={plan.name}
-            className={`${styles.card} ${plan.highlight ? styles.highlight : ''}`}
+            className={`${styles.card} ${styles[plan.tier]} ${plan.highlight ? styles.highlight : ''}`}
           >
-            <h3>{plan.name}</h3>
+            <div className={styles.nameRow}>
+              <span className={`${styles.icon} ${styles[plan.tier]}`} aria-hidden="true" />
+              <h3>{plan.name}</h3>
+            </div>
             <ul>
               {plan.perks.map((perk) => (
                 <li key={perk}>{perk}</li>

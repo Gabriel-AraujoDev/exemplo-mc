@@ -36,8 +36,7 @@
 .logoIcon {
   width: 28px;
   height: 28px;
-  border-radius: $radius-sm;
-  background: $color-primary;
+  object-fit: contain;
 }
 
 .links {
@@ -60,9 +59,35 @@
 .socialIcon {
   width: 32px;
   height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   background: $color-bg-elevated;
   border: 1px solid $color-border;
+  transition: border-color $transition-fast;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+}
+
+.disclaimer {
+  padding-block: $space-4;
+  border-top: 1px solid $color-border;
+
+  p {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    max-width: 640px;
+    line-height: 1.6;
+  }
 }
 
 .bottom {

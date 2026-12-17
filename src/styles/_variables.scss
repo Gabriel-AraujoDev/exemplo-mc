@@ -9,7 +9,7 @@ $color-bg-elevated: #1c1f23;
 $color-border: #2a2d31;
 
 $color-text: #f2f2f2;
-$color-text-muted: #b3b4b6;
+$color-text-muted: #d4d4d4;
 
 $color-primary: #6EA947;
 $color-primary-hover: #6EA947;
@@ -19,6 +19,15 @@ $color-accent: #7c6cf0;
 // Cores de status (badges de notícias, etc.)
 $color-badge-update: #3ba15c;
 $color-badge-event: #8a5cf0;
+
+// Cores dos tiers de VIP (progressão de raridade)
+$color-tier-verde: $color-primary;
+$color-tier-lendario: #e0a432;
+$color-tier-mitico: #9b4ff0;
+
+// Cores dos ícones de categoria da loja (kits, gemas)
+$color-icon-kits: $color-text-muted;
+$color-icon-gemas: #4fd1e8;
 
 // Tipografia
 $font-base: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
@@ -58,8 +67,10 @@ $max-width: 1200px;
 $header-height: 72px;
 
 // Transições
+$transition-ultra-fast: 0.1s ease;
 $transition-fast: 0.15s ease;
 $transition-base: 0.25s ease;
+$transition-slow: 0.35s ease;
 
 // Breakpoints (usados pelo mixin em _responsive.scss)
 $bp-sm: 480px;
