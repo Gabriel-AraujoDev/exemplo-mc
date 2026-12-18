@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+import { getApiHealth } from '../../services/api.js'
 import styles from './StatusBar.module.scss'
 
 const isServerOnline = true
@@ -27,6 +29,35 @@ const items = [
 ]
 
 function StatusBar() {
+  const [apiStatus, setApiStatus] = useState('loading')
+
+  useEffect(() => {
+    let isMounted = true
+
+    getApiHealth()
+      .then((health) => {
+        if (isMounted) {
+          setApiStatus(health.status === 'ok' ? 'online' : 'error')
+        }
+      })
+      .catch((error) => {
+        console.error('Failed to check API health:', error)
+        if (isMounted) {
+          setApiStatus('error')
+        }
+      })
+
+    return () => {
+      isMounted = false
+    }
+  }, [])
+
+  const apiStatusLabel = {
+    loading: 'Verificando disponibilidade...',
+    online: 'Disponível',
+    error: 'Indisponível',
+  }[apiStatus]
+
   return (
     <div className={styles.wrapper}>
       <div className={`container ${styles.grid}`}>
@@ -57,6 +88,19 @@ function StatusBar() {
             </div>
           </div>
         ))}
+        <p className={styles.apiHealth} role="status" aria-live="polite">
+          <strong
+            className={
+              apiStatus === 'online'
+                ? styles.statusOn
+                : apiStatus === 'error'
+                  ? styles.statusOff
+                  : ''
+            }
+          >
+            API do site: {apiStatusLabel}
+          </strong>
+        </p>
       </div>
     </div>
   )

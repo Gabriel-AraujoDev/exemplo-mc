@@ -28,6 +28,15 @@
   }
 }
 
+.apiHealth {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border;
+  text-align: center;
+  font-size: $fs-xs;
+}
+
 .item {
   display: flex;
   align-items: center;

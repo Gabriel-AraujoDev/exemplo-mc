@@ -31,14 +31,14 @@ function Header() {
           ))}
         </nav>
 
-        <a
+        <Link
           href="https://discord.com"
           className={`btn btn--outline--transparent ${styles.discordHeaderButton}`}
           target="_blank"
           rel="noopener noreferrer"
         >
           <img src="/icons/social/discord-white.svg" alt="Discord" className={styles.discordIcon} />
-        </a>
+        </Link>
       </div>
     </header>
   )
