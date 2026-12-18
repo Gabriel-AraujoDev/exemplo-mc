@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
 import { getProduct } from '../../services/api.js'
 import styles from './Store.module.scss'
+import { formatBrlPrice } from '../../utils/currency.js'
 
 function ProductDetails() {
   const { id } = useParams()
@@ -28,7 +29,7 @@ function ProductDetails() {
     <PageHeader eyebrow="Loja" title={product.name} description="Confira os detalhes deste produto." />
     <section className="section"><div className="container"><article className={styles.card}>
       {product.perks?.length > 0 && <ul>{product.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>}
-      <strong className={styles.price}>{product.price}</strong>
+      <strong className={styles.price}>{formatBrlPrice(product.price)}</strong>
       <Link className="btn btn--outline" to="/loja">Voltar à loja</Link>
     </article></div></section>
   </>

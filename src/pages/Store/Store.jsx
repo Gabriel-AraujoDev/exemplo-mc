@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
 import { getProducts } from '../../services/api.js'
 import styles from './Store.module.scss'
+import { formatBrlPrice } from '../../utils/currency.js'
 
 const sections = [
   { category: 'vip', title: 'Ranks VIP', description: 'Desbloqueie comandos, prefixos e áreas exclusivas.', icon: 'crown' },
@@ -18,7 +19,7 @@ function ProductCard({ product, icon }) {
         <h3>{product.name}</h3>
       </div>
       {product.perks?.length > 0 && <ul>{product.perks.map((perk) => <li key={perk}>{perk}</li>)}</ul>}
-      <strong className={styles.price}>{product.price}</strong>
+      <strong className={styles.price}>{formatBrlPrice(product.price)}</strong>
       <Link className="btn btn--primary btn--block" to={`/loja/${product.id}`}>Ver produto</Link>
     </article>
   )
