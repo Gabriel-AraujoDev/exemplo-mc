@@ -2,7 +2,7 @@ CREATE TABLE IF NOT EXISTS products (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   category TEXT NOT NULL CHECK (category IN ('vip', 'kit', 'gemas')),
-  price TEXT NOT NULL,
+  price NUMERIC(12,2) NOT NULL CONSTRAINT products_price_nonnegative CHECK (price >= 0),
   perks TEXT[] NOT NULL DEFAULT '{}',
   tier TEXT,
   highlight BOOLEAN NOT NULL DEFAULT FALSE

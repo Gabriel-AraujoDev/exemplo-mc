@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS admin_users (
+  id SMALLINT PRIMARY KEY DEFAULT 1 CHECK (id = 1),
+  username VARCHAR(40) NOT NULL UNIQUE,
+  email VARCHAR(254) NOT NULL UNIQUE,
+  password_hash TEXT NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'admin' CHECK (role = 'admin'),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  sid VARCHAR NOT NULL COLLATE "default" PRIMARY KEY,
+  sess JSON NOT NULL,
+  expire TIMESTAMP(6) NOT NULL
+);
+CREATE INDEX IF NOT EXISTS "IDX_sessions_expire" ON sessions (expire);
