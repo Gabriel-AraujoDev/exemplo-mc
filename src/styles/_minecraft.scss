@@ -28,6 +28,7 @@
 // Divisória temática: faixa de blocos pixelados, estilo fileira de
 // terra/pedra do Minecraft. Usar entre seções ou sob títulos.
 .pixel-divider {
+  margin-block: 1.5rem;
   height: 6px;
   width: 100%;
   background-image: repeating-linear-gradient(

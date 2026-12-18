@@ -1,5 +1,6 @@
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
-import { posts } from '../../data/posts.js'
+import { useApiData } from '../../hooks/useApiData.js'
+import { loadPosts } from '../../services/contentApi.js'
 import styles from './NewsPage.module.scss'
 
 const tagClass = {
@@ -9,6 +10,7 @@ const tagClass = {
 }
 
 function NewsPage() {
+  const { data: posts, loading, error } = useApiData(loadPosts)
   const [featured, ...rest] = posts
 
   return (
@@ -21,6 +23,8 @@ function NewsPage() {
 
       <section className="section">
         <div className="container">
+          {loading && <p>Carregando notícias...</p>}
+          {error && <p role="alert">Não foi possível carregar as notícias: {error}</p>}
           {featured && (
             <article className={styles.featured}>
               <div className={styles.featuredThumb}>

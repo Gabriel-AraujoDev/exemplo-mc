@@ -1,8 +1,10 @@
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
-import { teamMembers } from '../../data/team.js'
+import { useApiData } from '../../hooks/useApiData.js'
+import { loadTeam } from '../../services/contentApi.js'
 import styles from './Team.module.scss'
 
 function Team() {
+  const { data: teamMembers, loading, error } = useApiData(loadTeam)
   const owner = teamMembers.find((member) => member.role === 'Dono')
 
   return (
@@ -15,6 +17,8 @@ function Team() {
 
       <section className="section">
         <div className="container">
+          {loading && <p>Carregando equipe...</p>}
+          {error && <p role="alert">Não foi possível carregar a equipe: {error}</p>}
           <div className={styles.grid}>
             <article className={styles.card}>
               <div className={styles.avatar}>

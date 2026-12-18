@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
-import { faqItems } from '../../data/faq.js'
+import { useApiData } from '../../hooks/useApiData.js'
+import { loadFaqs } from '../../services/contentApi.js'
 import styles from './FAQ.module.scss'
 
 function FAQ() {
   const [openIndex, setOpenIndex] = useState(0)
+  const { data: faqItems, loading, error } = useApiData(loadFaqs)
 
   const toggle = (index) => {
     setOpenIndex((current) => (current === index ? -1 : index))
@@ -20,6 +22,8 @@ function FAQ() {
 
       <section className="section">
         <div className="container">
+          {loading && <p>Carregando perguntas...</p>}
+          {error && <p role="alert">Não foi possível carregar o FAQ: {error}</p>}
           <div className={styles.list}>
             {faqItems.map((item, index) => {
               const isOpen = openIndex === index

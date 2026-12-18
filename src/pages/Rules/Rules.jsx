@@ -1,8 +1,10 @@
 import PageHeader from '../../components/PageHeader/PageHeader.jsx'
-import { ruleCategories } from '../../data/rules.js'
+import { useApiData } from '../../hooks/useApiData.js'
+import { loadRules } from '../../services/contentApi.js'
 import styles from './Rules.module.scss'
 
 function Rules() {
+  const { data: ruleCategories, loading, error } = useApiData(loadRules)
   return (
     <>
       <PageHeader
@@ -13,6 +15,8 @@ function Rules() {
 
       <section className="section">
         <div className="container">
+          {loading && <p>Carregando regras...</p>}
+          {error && <p role="alert">Não foi possível carregar as regras: {error}</p>}
           <div className={styles.grid}>
             {ruleCategories.map((group) => (
               <article className={styles.card} key={group.category}>
